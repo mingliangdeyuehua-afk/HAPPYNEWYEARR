@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset=" utf-8">
+<meta name="viewport" content="width=device-width, intial-scale=1">
+
+<title> HAPPY NEW YEAR!!! </title>
+<style>
+body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    /* Example content behind (you can replace this with your own site) */
+    .content {
+        padding: 60px;
+        text-align: center;
+    }
+
+    /* 🎆 Fireworks overlay */
+    #fireworksCanvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 9999;
+        pointer-events: none;
+        image-rendering: pixelated;
+    }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-image: url("butter.jpg");
+            background-size: cover;       /* Makes image cover the whole screen */
+            background-position: center;  /* Centers the image */
+            background-repeat: no-repeat; /* Prevents tiling */
+        }
+		
+		div {
+  text-align: justify;
+  text-justify: inter-word;
+}
+		
+    </style>
+
+</head>
+
+<body style="background-color:#FFFAA0;">
+
+<canvas id="fireworksCanvas"></canvas>
+
+<script>
+const canvas = document.getElementById("fireworksCanvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+ctx.imageSmoothingEnabled = false;
+
+window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+
+/* 💗 Pink palette */
+const pinks = ["#ff69b4", "#ffc0cb", "#ff9edb", "#ff85c1"];
+
+let particles = [];
+let running = true;
+
+/* 🧱 Pixel particle */
+class PixelParticle {
+    constructor(x, y, vx, vy, color) {
+        this.x = x;
+        this.y = y;
+        this.vx = vx;
+        this.vy = vy;
+        this.alpha = 1;
+        this.color = color;
+        this.size = 4;
+        this.gravity = 0.02;
+    }
+
+    update() {
+        this.vy += this.gravity;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= 0.012;
+    }
+
+    draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.fillStyle = this.color;
+        ctx.fillRect(
+            Math.round(this.x),
+            Math.round(this.y),
+            this.size,
+            this.size
+        );
+        ctx.restore();
+    }
+}
+
+/* ❤️ Heart shape */
+function createHeart(x, y) {
+    const color = pinks[Math.floor(Math.random() * pinks.length)];
+
+    for (let t = 0; t < Math.PI * 2; t += 0.06) {
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t)
+                  - 5 * Math.cos(2 * t)
+                  - 2 * Math.cos(3 * t)
+                  - Math.cos(4 * t));
+
+        const scale = 6;
+
+        particles.push(
+            new PixelParticle(
+                x,
+                y,
+                hx * scale * 0.04,
+                hy * scale * 0.04,
+                color
+            )
+        );
+    }
+}
+
+/* 🎆 Auto heart fireworks */
+const interval = setInterval(() => {
+    if (!running) return;
+
+    createHeart(
+        Math.random() * canvas.width * 0.6 + canvas.width * 0.2,
+        Math.random() * canvas.height * 0.4 + canvas.height * 0.2
+    );
+}, 600);
+
+/* ⏱️ Stop & remove after 10 seconds */
+setTimeout(() => {
+    running = false;
+    clearInterval(interval);
+
+    canvas.style.transition = "opacity 1s";
+    canvas.style.opacity = "0";
+
+    setTimeout(() => canvas.remove(), 1000);
+}, 10000);
+
+/* 🎞️ Animation loop */
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p, i) => {
+        p.update();
+        p.draw();
+        if (p.alpha <= 0) particles.splice(i, 1);
+    });
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+<center>
+<h1 style="color:#FAA0A0;">Dearest Gentle Reader,</h1>
+<h5 style="color:#F88379;">By: Gwyn:)</h5>
+</center>
+
+
+<center>
+<div>
+<p style="font-size: 15px;">To be honest I really don’t know what to say and how to respond but I’ll try to put my feelings into words thinking that maybe you’ll understand them. Well first and foremost I just want to tell you that I’m very grateful for even the smallest things. When I actually think about it on a deeper level I’m kind of overwhelmed and scared na I realized the seriousness of this situation because nasanay ako sa happy crushes na concept na for fun lang ang to like someone and that all of the feelings I’m feeling will just pass. Then all of a sudden you came and I started thinking about liking someone on a deeper level to the point na I considered everything about the future with that person.</p>
+<br>
+
+<p style="font-size: 15px;">I know it sounds cliche but when you really think about it we’re still young and marami pang need ma experience. Thinking about things like this in our age is a little too early and I kind of feel uneasy and confused about this kind of feeling, especially as we’re still exploring new things as we journey into adulthood. </p>
+<br>
+
+<p style="font-size: 15px;">Something I also want you to know is  about my future plans na I want to achieve my dream of becoming a surgeon, and I know that it will take a long time. Of course, there will be many hardships and trials along the way. This dream is very important to me because I didn’t dedicate myself and work hard for it just for my own sake, but also for the people I love. Considering also the path that you’ve taken na it’s a given that it won’t be easy but with panata, perseverance, and hardwork I know that you can do it kahit na mahirap of course wala naman kasing madali diba. I just want you to know that I am willing to wait for a long time, and I hope you feel the same. That we can respect each other’s dreams and patiently wait for one another as we continue to grow together, and individually as well.</p>
+<br>
+
+<p style="font-size: 15px;">Moving on to the fun part? HAHAHAHA uhmmmm</p>
+<br>
+
+<p style="font-size: 15px;">Since this is going to be my point of view I’m going to start nung August 31, 2025, which was during that time is yung INCONCERT, and yung time na un was also our founders parade. I thought na magiging normal day lang yun unlike others but excited naman ako nun cause marami akong event na pupuntahan and all that, tas nung time pa nun is HAHAHAH parang anoo sad kay may nalaman charizz peroo bitaw…I was really looking forward sa concert cause it’s been a long time since nakapunta ako nung last concert sa 2024, all I can say is that unexpected talaga ang all, dun ko masasabi na dun nag start? Yeahh parang ganun</p>
+<br>
+
+<p style="font-size: 15px;">I think I already told you this ba na that I contact last last year na akala ko wala lang turned out to be a plot twist MWAHAHAHHA peroo bitaw like I really didn’t expect na ikaw un cause for some reason ang narinig ko na sabi ni mama kay “Classmate mo oh”. </p>
+<br>
+
+<p style="font-size: 15px;">Actually yung nag ask ako about sa beach recommendations 1st move idea ko yun HAHAHA kay idunno din napansin ko na shy type ka, likeee proud pa ako nun dikoo alam ano nakain peroo naghahanap talaga ako nang beach nun tas napaisip lang akoo waitt may kilala man ako na taga Bacong kaya ayun napa chat ako nung nag NYC kamii. </p>
+<br>
+
+<p style="font-size: 15px;">Well all I can say is that although childish ka sometimes okay lang dika naman nag iisa mwehehehehe…You have good qualities as a person you know and there are some na maybe di mo knows but yeahhhh. </p>
+<p style="font-size: 15px;">May this new year be filled with lots of love and blessings, a new year to grow and to explore new things as we journey on with our lives. I also hope na whatever hardships may come may we overcome and to stay masigla din sa pagtupad.</p>
+
+
+<p style="font-size: 15px;">Please excuse my letter I have a lot to say but don’t know how I’m just not that good with words hehehehe, I wanted it to look very likee nice and organize but it turned out this way HAHAHAHAH. Anywayssss HAPPY NEW YEAR COCONUT!!! </p>
+
+
+</div>
+</center>
+<hr>
+
+
+<center>
+<h5>Your feedback would be much likely appriciated -><i><a href="https://www.facebook.com/OhMyGwyn?mibextid=ZbWKwL">MESSAGE ME </a></i></h5>
+<img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExdmUzcmlucjNpbWVyYW50MGs0enp2MHJiYm1xZ3U2bWRxY2ViMG5meSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/S4GlSMkYIjFyDdgJ6K/giphy.gif" width="250" height="250">
+</center>
+
+</body>
+
+</html> 
